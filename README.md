@@ -35,6 +35,37 @@ Debug APK will be at `app/build/outputs/apk/debug/app-debug.apk`.
 
 CI also builds automatically on every push to `main` via GitHub Actions.
 
+## Install and run from Termux
+
+The APK runs as a regular Android app, not inside the Termux shell. To install
+the latest CI build:
+
+1. Open the [Android Build workflow](https://github.com/SmokeyLokz408/soniclab-fx/actions/workflows/android-build.yml)
+   in a browser, select the latest successful run, and download the
+   `soniclab-fx-debug-apk` artifact. Save the ZIP in your Android Downloads
+   folder.
+2. In Termux, install `unzip` and enable access to shared storage:
+
+   ```sh
+   pkg update
+   pkg install unzip
+   termux-setup-storage
+   ```
+
+3. Extract the APK and open it with Android's package installer:
+
+   ```sh
+   mkdir -p ~/soniclab-fx
+   unzip -o ~/storage/downloads/soniclab-fx-debug-apk.zip -d ~/soniclab-fx
+   termux-open ~/soniclab-fx/app-debug.apk
+   ```
+
+   If Android prompts you, allow Termux to install unknown apps, then confirm
+   the installation.
+4. Open SonicLab FX from the Android app drawer. On Android 10+, install and
+   start [Shizuku](https://shizuku.rikka.app/) and authorize SonicLab FX when
+   prompted. Rooted devices can use root access instead.
+
 ## How it registers
 
 The app tries these methods in order:
